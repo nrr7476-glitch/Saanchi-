@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saanchi Dugdh Dairy - Status</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.card{
+  background:#ffffff;
+  color:#333;
+  width:95%;
+  max-width:380px;
+  border-radius:16px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+h1{
+  margin-top:0;
+  color:#1b5e20;
+}
+
+.status{
+  font-size:26px;
+  font-weight:bold;
+  padding:15px;
+  margin:20px 0;
+  border-radius:12px;
+}
+
+.open{
+  background:#e8f5e9;
+  color:#2e7d32;
+}
+
+.closed{
+  background:#ffebee;
+  color:#c62828;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.admin-btn{
+  background:#1e88e5;
+  color:white;
+}
+
+.save-btn{
+  background:#2e7d32;
+  color:white;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:15px;
+}
+
+.footer{
+  margin-top:15px;
+  font-size:13px;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>🥛 Saanchi Dugdh Dairy</h1>
+
+  <div id="statusBox" class="status">Loading...</div>
+
+  <button class="admin-btn" onclick="showAdmin()">Admin Login</button>
+
+  <div id="adminPanel" style="display:none;">
+    <input type="password" id="password" placeholder="Admin Password">
+    <button class="save-btn" onclick="changeStatus()">Change Status</button>
+  </div>
+
+  <div class="footer">
+    Customer ke liye sirf dekhne ka access
+  </div>
+</div>
+
+<script>
+const ADMIN_PASSWORD = "4357";   // 🔐 apna password yaha badlo
+
+let status = localStorage.getItem("shopStatus") || "CLOSED";
+
+function updateUI(){
+  const box = document.getElementById("statusBox");
+  if(status === "OPEN"){
+    box.textContent = "🟢 Dukan OPEN hai";
+    box.className = "status open";
+  }else{
+    box.textContent = "🔴 Dukan CLOSED hai";
+    box.className = "status closed";
+  }
+}
+
+function showAdmin(){
+  document.getElementById("adminPanel").style.display = "block";
+}
+
+function changeStatus(){
+  const pass = document.getElementById("password").value;
+  if(pass !== ADMIN_PASSWORD){
+    alert("❌ Galat Password");
+    return;
+  }
+  status = status === "OPEN" ? "CLOSED" : "OPEN";
+  localStorage.setItem("shopStatus", status);
+  updateUI();
+  alert("✅ Status Updated");
+}
+
+updateUI();
+</script>
+
+</body>
+</html>
